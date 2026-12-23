@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Sunset Kart Grand Prix</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #10131c; height: 100%; overflow: hidden;
+    font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif; }
+  #wrap { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+    background: radial-gradient(1200px 700px at 50% 30%, #2a3350 0%, #10131c 70%); }
+  #game { width: min(100vw, calc(100vh * 16 / 9)); height: min(100vh, calc(100vw * 9 / 16));
+    display: block; border-radius: 10px; box-shadow: 0 18px 60px rgba(0,0,0,.55); touch-action: none; }
+  .touch { position: fixed; bottom: 14px; display: none; gap: 10px; z-index: 5; }
+  .touch button { width: 64px; height: 64px; border-radius: 50%; border: 2px solid rgba(255,255,255,.5);
+    background: rgba(16,19,28,.55); color: #fff; font-size: 22px; font-weight: 700; }
+  #touchL { left: 14px; } #touchR { right: 14px; }
+  @media (pointer: coarse) { .touch { display: flex; } }
+</style>
+</head>
+<body>
+<div id="wrap"><canvas id="game" width="1280" height="720"></canvas></div>
+<div class="touch" id="touchL"><button data-k="left">&#9664;</button><button data-k="right">&#9654;</button></div>
+<div class="touch" id="touchR"><button data-k="item">&#9733;</button><button data-k="down">&#9660;</button><button data-k="up">&#9650;</button></div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
